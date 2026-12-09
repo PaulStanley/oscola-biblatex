@@ -1,0 +1,57 @@
+\begin{filecontents*}{issue-23.bib}
+@jurisdiction{zoletic,
+  title         = {Zoletic and others v Azerbaijan},
+  shorttitle    = {Zoletic},
+  type          = {Judgment},
+  number        = {20116/12},
+  institution   = {ECtHR},
+  date          = {2021-10-07},
+  keywords      = {echr},
+  tabulate      = {cases},
+  pagination    = {paragraph}
+}
+\end{filecontents*}
+
+
+\documentclass[12pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+\usepackage[british]{babel}
+\usepackage[backend=biber, style=oscola, terseinits=true]{biblatex}
+\usepackage[style=british]{csquotes}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1ex}
+
+\addbibresource{issue-23.bib}
+
+\usepackage{hyperref}
+
+\title{Test for Github issue \#23\\
+  \large Space between footnote number and footnote text}
+\author{Christos}
+
+\begin{document}
+
+\maketitle
+
+\section{Description} 
+
+\href{https://github.com/PaulStanley/oscola-biblatex/issues/23}{Issue 23:}\quad
+Although not mentioned explicitly, in all the footnotes in all the OSCOLA documents there is a space between the footnote number and the footnote text \hfill\url{}
+
+\section{Test text}
+
+It is in a State's duty to protect individuals regardless of the type of harm and where this harm stems from including private corporations.\footcite{zoletic}
+
+
+\printbibliography
+
+\end{document}
+
+%%% Local Variables:
+%%% coding: utf-8
+%%% mode: LaTeX
+%%% End:
