@@ -1,0 +1,94 @@
+\begin{filecontents*}{issues-22,24.bib}
+@jurisdiction{tatar00,
+  title         = {Tâtar v Romania-00},
+  shorttitle    = {Tâtar},
+  number        = {67021/01},
+  institution   = {ECtHR},
+  date          = {2009-01-27},
+  keywords      = {echr},
+  tabulate      = {cases},
+  pagination    = {paragraph},
+}
+
+@jurisdiction{tatar10,
+  title         = {Tâtar v Romania-01},
+  shorttitle    = {Tâtar},
+  titleaddon    = {Merits},
+  number        = {67021/01},
+  institution   = {ECtHR},
+  date          = {2009-01-27},
+  keywords      = {echr},
+  tabulate      = {cases},
+  pagination    = {paragraph},
+}
+
+@jurisdiction{tatar01,
+  title         = {Tâtar v Romania-10},
+  shorttitle    = {Tâtar},
+  type          = {Judgment},
+  number        = {67021/01},
+  institution   = {ECtHR},
+  date          = {2009-01-27},
+  keywords      = {echr},
+  tabulate      = {cases},
+  pagination    = {paragraph},
+}
+
+@jurisdiction{tatar11,
+  title         = {Tâtar v Romania-11},
+  shorttitle    = {Tâtar},
+  titleaddon    = {Merits},
+  type          = {Judgment},
+  number        = {67021/01},
+  institution   = {ECtHR},
+  date          = {2009-01-27},
+  keywords      = {echr},
+  tabulate      = {cases},
+  pagination    = {paragraph},
+}
+
+\end{filecontents*}
+
+
+\documentclass[12pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+\usepackage[british]{babel}
+\usepackage[backend=biber, style=oscola, terseinits=true]{biblatex}
+\usepackage[style=british]{csquotes}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1ex}
+
+\addbibresource{issues-22,24.bib}
+
+\usepackage{hyperref}
+
+
+\title{Test for Github issues \#22, \#24\\
+  \large Related to ECtHR rulings}
+\author{Christos}
+
+\begin{document}
+
+\maketitle
+
+\section{Description} 
+
+\href{https://github.com/PaulStanley/oscola-biblatex/issues/22}{Issue 22:}\quad
+For decisions of the European Court of Human Rights (ECtHR), the string "ECtHR" appears in brackets along with the date; however, according to the examples in the most recent OSCOLA version (v.5) on p.~59, this string should appear right before the string "App no".
+
+\href{https://github.com/PaulStanley/oscola-biblatex/issues/24}{Issue 24:}\quad
+The latest version of OSCOLA v.5 requires to add the phase (e.g. Merits), or the type (e.g. Judgment) to an ECtHR ruling.
+
+
+
+\section{Test text}
+
+The European Court of Human Rights (ECtHR) decided that the state of Romania committed a violation of Article 8 of the ECHR in \textcite{tatar00}, \textcite{tatar10}, \textcite{tatar01}, \textcite{tatar11}, and also neither titleaddon, nor type
+\footcite{tatar00}, only titleaddon\footcite{tatar10}, only type\footcite{tatar01} and both\footcite{tatar11}.
+
+\end{document}
+
