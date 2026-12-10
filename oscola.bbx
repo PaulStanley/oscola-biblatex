@@ -1122,18 +1122,23 @@
   \newunit
   \printfield{pages}}
 
+
 \newbibmacro{echrjuriscitation}{%
   \usebibmacro{echrtitle}%
   \newunit\newblock
   \iffieldundef{journaltitle}
-    {\usebibmacro{echr:unreported}}
-    {\usebibmacro{echr:year+vol+report}% Which also deals with pages
+  {\usebibmacro{echr:unreported}}
+  {
+     \usebibmacro{echr:year+vol+report}% Which also deals with pages
      \newunit\newblock
-     \usebibmacro{echr:courtid}}%
+     \usebibmacro{echr:courtid}
+  }%
   \newunit
   \usebibmacro{court-note}%
   \newblock
-  \newunit}
+  \newunit
+}
+
 
 \newbibmacro*{echr:courtid}{%
   \ifboolexpr{ (test {\iffieldequals{journaltitle}{\decisionsandreports}}
@@ -1141,6 +1146,15 @@
     {}
     {\printlist[ecthr]{institution}}}
 
+% CS: Helper macro used by the modified echr:unreported and echrtitle macros
+\newbibmacro*{echr:ifheaderundef}{%
+  \ifboolexpr{
+        test {\iffieldundef{title}}
+    and test {\iffieldundef{subtitle}}
+    and test {\iffieldundef{titleaddon}}
+    and test {\iffieldundef{type}}}}
+
+  
 \DeclareListFormat{echrinst}{%
    \ifthenelse{\( \value{listtotal}=1 \or \value{listcount}=\value{listtotal} \)}%
      {\ifboolexpr{ (test {\ifdefstring{\Commission}{#1}}
@@ -1152,21 +1166,29 @@
          {#1\space\bibstring{and}\addspace}%
          {#1\addcomma\space}}}%
 
-
+% CS: Modified macro so that "ECtHR" appears before the "App no".
 \newbibmacro{echr:unreported}{%
   \iffieldundef{number}%
     {}%
-    {\printtext{\bibstring{application}\space\bibstring{number}\space}\printfield{number}\addspace}%
+    {\printtext{%
+     \usebibmacro{echr:ifheaderundef}{\unspace}{\unspace\space}%
+     \iflistundef{institution}
+       {}%
+       {\printlist[echrinst]{institution}\space}%
+     \bibstring{application}\space\bibstring{number}\space}%
+       \printfield{number}\addspace}%
   \newunit\newblock
-    \ifboolexpr{( test {\iflistundef{institution}}
-                and  test {\iffieldundef{date}}
-                and  test {\iffieldundef{year}} )}
-    {}
-    {\ifboolexpr{( test {\iffieldundef{date}} and test {\iffieldundef{year}} )}
-      {\mkbibparens{\printlist[jurisdiction]{institution}}}
-      {\bbx@unsetpostnotedelim\iflistundef{institution}%
+  \ifboolexpr{test {\iflistundef{institution}}
+          and test {\iffieldundef{date}}
+          and test {\iffieldundef{year}}}
+    {}%
+    {\ifboolexpr{test {\iffieldundef{date}} and test {\iffieldundef{year}}}
+      {\mkbibparens{\printlist[jurisdiction]{institution}}}%
+      {
+        \bbx@unsetpostnotedelim\iflistundef{institution}%
         {\mkbibparens{\usebibmacro{date}}}%
-        {\printtext{\bibopenparen\printlist[echrinst]{institution}\addcomma\space}\usebibmacro{date}\bibcloseparen}}}}
+        {\printtext{\bibopenparen}\usebibmacro{date}\bibcloseparen}}}}
+
 
 \newbibmacro*{echr:year+vol+report}{%
   \iffieldequals{journaltitle}{\seriesa}
@@ -1177,20 +1199,30 @@
           \newunit
           \printfield{pages}}}}
 
+% CS: Modified bibmacro to allow using both titleaddon for the ruling phase 
+%     (e.g. "Merits") and type (e.g. ("Judgment") according to OSCOLA v5, p.59.
+%     It also removes undesired spaces before 
+%         - the opening parenthesis of the titleaddon and type
+%         - the string "ECtHR" 
+%     when they appear at the begining of the footnote (i.e. \textcite call)
 \newbibmacro*{echrtitle}{%
-   \ifboolexpr{
-     test {\iffieldundef{title}}
-     and
-     test {\iffieldundef{subtitle}}
-   }
-     {}
-     {\printtext[title]{%
-        \printfield[titlecase]{title}%
-        \iffieldundef{subtitle}{}{\setunit{\subtitlepunct}}%
-        \printfield[titlecase]{subtitle}}}%
-   \iffieldundef{titleaddon}
-     {}
-     {\newunit\printtext{\mkbibparens{\printfield{titleaddon}}}}}
+  \ifboolexpr{test {\iffieldundef{title}} and test {\iffieldundef{subtitle}}}
+    {}%
+    {\printtext[title]{%
+       \printfield[titlecase]{title}%
+       \iffieldundef{subtitle}{}{\setunit{\subtitlepunct}}%
+       \printfield[titlecase]{subtitle}}}%
+  \iffieldundef{titleaddon}
+    {}%
+    {\iffieldundef{title}{\unspace}{\setunit{\addspace}}%
+     \printtext{\mkbibparens{\printfield{titleaddon}}}}%
+  \iffieldundef{type}
+    {}
+    {\ifboolexpr{test {\iffieldundef{title}} and test {\iffieldundef{titleaddon}}}
+       {\unspace}%
+       {\setunit{\addspace}}%
+     \printtext{\mkbibparens{\printfield{type}}}}}
+
 
 \newbibmacro{editionpubinfo}{%
   \iffieldundef{edition}%
@@ -1471,10 +1503,12 @@
    {}
    {\printfield{title}}}
 
+
+% CS: Modified, to prevent multiple spaces from appearing before brackets.
 \newbibmacro{int:titleaddon}{%
   \iffieldundef{titleaddon}%
     {}%
-    {\printtext{\space}%
+    {\setunit{\addspace}%
      \mkbibparens{\printfield[default]{titleaddon}}}}
 
 \newbibmacro*{int:year+vol+report}{%
